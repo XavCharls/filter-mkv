@@ -166,16 +166,17 @@ function printTestVerification({
   defaultAudio,
   defaultSubtitle,
 }) {
+  const options = parseArgs(process.argv.slice(2));
   if (!CONFIG.verbose) {
     const outputAudio = keptAudio.filter((t) => t.type === 'audio').map(e => printSimulatedTrack('', 0, e, null, false, false)).join();
     const outputSubs = keptSubtitles.filter((t) => t.type === 'subtitles').map(e => printSimulatedTrack('', 0, e, null, false, false)).join();
     console.log(
-      `Audios: ${outputAudio}; Subs: ${outputSubs};`
+      `${path.basename(options.input)} Audios: ${outputAudio}; Subs: ${outputSubs};`
     );
     return;
   }
 
-  console.log('\n--- Verification of output (TEST MODE - no file created) ---');
+  console.log(`\n--- Verification of ${path.basename(options.input)} (TEST MODE - no file created) ---`);
   let outputId = 0;
 
   // Video tracks
@@ -219,7 +220,7 @@ function printTestVerification({
     );
   }
 
-  console.log('\nTEST MODE: No output file was created and the source file was not modified.');
+  // console.log('\nTEST MODE: No output file was created and the source file was not modified.');
 }
 
 function printSimulatedTrack(
@@ -868,7 +869,9 @@ function main() {
     throw new Error(`Output file already exists: ${outputPath}`);
   }
 
-  log(`Inspecting: ${inputPath}`);
+  if (!options.test) {
+    log(`Inspecting: ${inputPath}`);
+  }
 
   const info = JSON.parse(run('mkvmerge', ['-J', inputPath]));
   const tracks = info.tracks || [];
