@@ -66,7 +66,7 @@ const LATAM_NAME = [
   /\blatam\b/,
   /\bspanish lat\b/,
   /\bspanish latin\b/,
-  /\b(?:^|[\s[(|_])la(?:$|[\s\])|_])/,
+  /\b(?:^|[[(|])la(?:$|[\])|])/,
   /\b(?:^|[\s[(|_])lat(?:$|[\s\])|_])/,
 
   /\bsouth american spanish\b/,
@@ -96,7 +96,7 @@ const CASTILIAN_NAME = [
 
   // Standalone ES/ESP labels.
   /(?:^|[\s[(|])esp(?:$|[\s\])|])/,
-  /(?:^|[\s[(|])es(?:$|[\s\])|])/,
+  /(?:^|[[(|])es(?:$|[\])|])/,
 ];
 
 const FORCED_PATTERN = /\b(?:forced|forzado|forzados|forzada|forzadas)\b/i;
